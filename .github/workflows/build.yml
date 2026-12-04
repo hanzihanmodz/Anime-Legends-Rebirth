@@ -1,0 +1,27 @@
+name: Anime Legends Rebirth Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build PSP Game
+        run: make
+
+      - name: Upload PSP Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Anime-Legends-Rebirth
+          path: |
+            EBOOT.PBP
+            rebirth.elf
