@@ -60,20 +60,63 @@ static void drawBox(float x, float y, float z,
     sceGumPopMatrix();
 }
 
+
 static void drawFighter(float x, float z, int player, int attacking)
 {
     unsigned int jacket = player ? 0xFF2020B8 : 0xFFB05A20;
-    unsigned int hair = player ? 0xFF202020 : 0xFF303030;
-    float armX = attacking ? 0.82f : 0.48f;
+    unsigned int dark = 0xFF20202A;
+    unsigned int hair = player ? 0xFF181820 : 0xFF303038;
+    unsigned int skin = 0xFFE6B99A;
+    unsigned int accent = player ? 0xFF3030FF : 0xFFFFA040;
 
-    drawBox(x, 0.82f, z, 0.72f, 1.05f, 0.42f, jacket);
-    drawBox(x, 1.58f, z, 0.48f, 0.48f, 0.45f, 0xFFE6B99A);
-    drawBox(x, 1.82f, z, 0.52f, 0.18f, 0.49f, hair);
-    drawBox(x - 0.48f, 0.88f, z, 0.22f, 0.78f, 0.25f, jacket);
-    drawBox(x + armX, 0.92f, z, 0.22f, 0.72f, 0.25f, jacket);
-    drawBox(x - 0.20f, 0.12f, z, 0.25f, 0.65f, 0.28f, 0xFF303038);
-    drawBox(x + 0.20f, 0.12f, z, 0.25f, 0.65f, 0.28f, 0xFF303038);
-    drawBox(x, 1.02f, z - 0.22f, 0.12f, 0.72f, 0.05f, 0xFF2020FF);
+    float reach = attacking ? 0.95f : 0.48f;
+
+    /* Legs and boots */
+    drawBox(x-0.21f,0.25f,z,0.25f,0.55f,0.30f,dark);
+    drawBox(x+0.21f,0.25f,z,0.25f,0.55f,0.30f,dark);
+    drawBox(x-0.21f,0.035f,z+0.06f,0.32f,0.16f,0.42f,0xFF101018);
+    drawBox(x+0.21f,0.035f,z+0.06f,0.32f,0.16f,0.42f,0xFF101018);
+
+    /* Jacket */
+    drawBox(x,0.94f,z,0.76f,0.92f,0.42f,dark);
+    drawBox(x,0.98f,z+0.225f,0.55f,0.78f,0.045f,jacket);
+    drawBox(x,0.98f,z+0.255f,0.055f,0.75f,0.025f,accent);
+
+    /* Shoulders */
+    drawBox(x-0.43f,1.23f,z,0.24f,0.30f,0.34f,jacket);
+    drawBox(x+0.43f,1.23f,z,0.24f,0.30f,0.34f,jacket);
+
+    /* Arms */
+    drawBox(x-0.49f,0.88f,z,0.22f,0.65f,0.27f,jacket);
+    drawBox(x+reach,0.92f,z,0.23f,0.65f,0.27f,jacket);
+    drawBox(x-0.49f,0.57f,z+0.02f,0.23f,0.22f,0.29f,dark);
+    drawBox(x+reach,0.57f,z+0.02f,0.24f,0.22f,0.29f,dark);
+
+    /* Belt */
+    drawBox(x,0.49f,z+0.23f,0.62f,0.10f,0.045f,0xFF707080);
+    drawBox(x,0.49f,z+0.26f,0.12f,0.12f,0.035f,accent);
+
+    /* Face */
+    drawBox(x,1.62f,z+0.015f,0.48f,0.48f,0.43f,skin);
+
+    /* Anime hair */
+    drawBox(x,1.88f,z,0.56f,0.20f,0.49f,hair);
+    drawBox(x-0.23f,1.78f,z,0.15f,0.27f,0.40f,hair);
+    drawBox(x+0.23f,1.78f,z,0.15f,0.27f,0.40f,hair);
+    drawBox(x-0.17f,2.02f,z,0.18f,0.20f,0.22f,hair);
+    drawBox(x+0.02f,2.04f,z,0.18f,0.22f,0.22f,hair);
+    drawBox(x+0.19f,1.99f,z,0.17f,0.18f,0.22f,hair);
+
+    /* Red hair accents */
+    if (player) {
+        drawBox(x+0.10f,2.045f,z+0.12f,0.12f,0.055f,0.055f,accent);
+        drawBox(x-0.22f,1.91f,z+0.18f,0.07f,0.12f,0.045f,accent);
+    }
+
+    /* Eyes */
+    drawBox(x-0.11f,1.64f,z+0.235f,0.075f,0.045f,0.025f,0xFF202030);
+    drawBox(x+0.11f,1.64f,z+0.235f,0.075f,0.045f,0.025f,0xFF202030);
+    drawBox(x,1.53f,z+0.235f,0.10f,0.025f,0.025f,0xFF805050);
 }
 
 static void drawArena(void)
